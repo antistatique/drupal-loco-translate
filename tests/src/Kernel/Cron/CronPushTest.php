@@ -3,7 +3,9 @@
 namespace Drupal\Tests\loco_translate\Kernel\Cron;
 
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\loco_translate\Hook\CronHook;
 use Drupal\loco_translate\Loco\Push as LocoPush;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversFunction;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -14,11 +16,12 @@ use Prophecy\PhpUnit\ProphecyTrait;
 /**
  * Cover the Push hook_cron exposed by Loco Translate.
  *
- * @see loco_translate_cron_push
+ * @see \Drupal\loco_translate\Hook\CronHook::push()
  *
  * @group loco_translate
  */
 #[Group('loco_translate')]
+#[CoversClass(CronHook::class)]
 #[CoversFunction('loco_translate_cron')]
 #[CoversFunction('loco_translate_cron_push')]
 #[RunTestsInSeparateProcesses]

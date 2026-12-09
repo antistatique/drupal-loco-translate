@@ -5,9 +5,6 @@
  * Primary module hooks for Loco Translate module.
  */
 
-require_once 'inc/cron_pull.inc';
-require_once 'inc/cron_push.inc';
-
 use Drupal\Core\Hook\Attribute\LegacyHook;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\loco_translate\Hook\CronHook;
@@ -42,4 +39,36 @@ function loco_translate_cron() {
 #[LegacyHook]
 function loco_translate_help($route_name, RouteMatchInterface $route_match) {
   return \Drupal::service(HelpHook::class)($route_name, $route_match);
+}
+
+/**
+ * Pull assets & translations from Loco.
+ *
+ * Legacy wrapper kept for backward compatibility, see CronHook::pull().
+ *
+ * @param string $langcode
+ *   The langcode to pull from.
+ * @param array $settings
+ *   The configurations needed to pull from Loco.
+ *
+ * @see \Drupal\loco_translate\Hook\CronHook::pull()
+ */
+function loco_translate_cron_pull($langcode, array $settings) {
+  \Drupal::service(CronHook::class)->pull($langcode, $settings);
+}
+
+/**
+ * Push assets & translations to Loco.
+ *
+ * Legacy wrapper kept for backward compatibility, see CronHook::push().
+ *
+ * @param string $langcode
+ *   The langcode to push from.
+ * @param array $settings
+ *   The configurations needed to push on Loco.
+ *
+ * @see \Drupal\loco_translate\Hook\CronHook::push()
+ */
+function loco_translate_cron_push($langcode, array $settings) {
+  \Drupal::service(CronHook::class)->push($langcode, $settings);
 }
