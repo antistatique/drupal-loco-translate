@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Changed
+- refactor: move the Drush commands to `src/Drush/Commands` using Drush attributes & autowiring, and remove the deprecated `drush.services.yml`
 - refactor: save the settings form through `#config_target` and make `loco_translate.settings` fully validatable
 - refactor: autowire the module services, keeping every service ID and adding class aliases for `Utility`, `TranslationsImport`, `Loco\Pull` & `Loco\Push`
 - refactor: move hook_requirements to hook_runtime_requirements, hook_update_requirements & InstallRequirementsInterface (Drupal 11.2+) keeping a legacy shim for older cores

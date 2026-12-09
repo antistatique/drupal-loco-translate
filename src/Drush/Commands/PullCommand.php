@@ -1,17 +1,22 @@
 <?php
 
-namespace Drupal\loco_translate\Commands;
+namespace Drupal\loco_translate\Drush\Commands;
 
+use Drupal\Core\DependencyInjection\AutowireTrait;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\file\FileRepositoryInterface;
 use Drupal\loco_translate\Loco\Pull;
 use Drupal\loco_translate\TranslationsImport;
+use Drush\Attributes as CLI;
 use Drush\Commands\DrushCommands;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * Drush Loco Pull Commands.
  */
 final class PullCommand extends DrushCommands {
+
+  use AutowireTrait;
 
   /**
    * PullCommand constructor.
@@ -26,11 +31,15 @@ final class PullCommand extends DrushCommands {
    *   The file repository service.
    */
   public function __construct(
+    #[Autowire(service: 'loco_translate.loco_api.pull')]
     private readonly Pull $locoPull,
+    #[Autowire(service: 'loco_translate.translations.import')]
     private readonly TranslationsImport $translationsImport,
     private readonly FileSystemInterface $fileSystem,
     private readonly FileRepositoryInterface $fileRepository,
-  ) {}
+  ) {
+    parent::__construct();
+  }
 
   /**
    * Pull keys & translations from your Loco SaSS into Drupal.
@@ -43,28 +52,19 @@ final class PullCommand extends DrushCommands {
    *
    * @throws \Drupal\loco_translate\Exception\LocoApiException
    * @throws \Drupal\loco_translate\Exception\LocoTranslateException
-   *
-   * @command loco_translate:pull
-   *
-   * @option status
-   *   Ex: 'translated' or 'fuzzy'. The status of translations to be pulled.
-   *   [default: all translations are pulled]
-   * @option index
-   *   Override default lookup key for the file format.
-   *   Available: "id", "text" or a custom alias. [default: "text"].
-   *
-   * @aliases loco:pull
-   *
-   * @usage drush loco_translate:pull fr --status="fuzzy"
-   *   Pull only fuzzy translations from the Loco SAAS in the french locale.
    */
+  #[CLI\Command(name: 'loco_translate:pull', aliases: ['loco:pull'])]
+  #[CLI\Argument(name: 'language', description: "Define which language to pull from Loco and in which locale it will be imported into Drupal. Eg: 'en' or 'fr'.")]
+  #[CLI\Option(name: 'status', description: "Ex: 'translated' or 'fuzzy'. The status of translations to be pulled. [default: all translations are pulled]")]
+  #[CLI\Option(name: 'index', description: 'Override default lookup key for the file format. Available: "id", "text" or a custom alias. [default: "text"].')]
+  #[CLI\Usage(name: 'drush loco_translate:pull fr --status="fuzzy"', description: 'Pull only fuzzy translations from the Loco SAAS in the french locale.')]
   public function pull(
-    $language,
+    string $language,
     array $options = [
       'status' => NULL,
       'index' => NULL,
     ],
-  ) {
+  ): void {
     $status = $options['status'];
     $index = $options['index'];
 

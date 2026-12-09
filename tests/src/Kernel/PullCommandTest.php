@@ -2,7 +2,7 @@
 
 namespace Drupal\Tests\loco_translate\Kernel;
 
-use Drupal\loco_translate\Commands\PullCommand;
+use Drupal\loco_translate\Drush\Commands\PullCommand;
 use Drupal\loco_translate\Loco\Pull as LocoPull;
 use Drupal\loco_translate\TranslationsImport;
 use GuzzleHttp\Psr7\Response;
@@ -22,8 +22,8 @@ use Prophecy\PhpUnit\ProphecyTrait;
  * @internal
  */
 #[Group('loco_translate')]
-#[CoversClass(\Drupal\loco_translate\Commands\PullCommand::class)]
-#[CoversMethod(\Drupal\loco_translate\Commands\PullCommand::class, 'pull')]
+#[CoversClass(\Drupal\loco_translate\Drush\Commands\PullCommand::class)]
+#[CoversMethod(\Drupal\loco_translate\Drush\Commands\PullCommand::class, 'pull')]
 #[RunTestsInSeparateProcesses]
 final class PullCommandTest extends TranslationsTestsBase {
 
@@ -52,7 +52,7 @@ final class PullCommandTest extends TranslationsTestsBase {
   /**
    * The Doctor Synchronizer commands.
    *
-   * @var \Drupal\loco_translate\Commands\PullCommand
+   * @var \Drupal\loco_translate\Drush\Commands\PullCommand
    */
   protected $pullCommand;
 
