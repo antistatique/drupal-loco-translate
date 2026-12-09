@@ -12,8 +12,8 @@ use Symfony\Component\Console\Attribute\AsCommand;
  * Drupal core CLI (vendor/bin/dr).
  */
 #[AsCommand(
-  name: BasePushCommand::NAME,
+  name: 'loco-translate:push',
   description: 'Push a local .po file into Loco SAAS.',
-  aliases: BasePushCommand::ALIASES,
+  aliases: ['loco_translate:push', 'loco:push'],
 )]
 final class PushCommand extends BasePushCommand {}

@@ -20,23 +20,13 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * \Drupal\loco_translate\Drush\Commands\PushCommand, through Drush.
  */
 #[AsCommand(
-  name: self::NAME,
+  name: 'loco-translate:push',
   description: 'Push a local .po file into Loco SAAS.',
-  aliases: self::ALIASES,
+  aliases: ['loco_translate:push', 'loco:push'],
 )]
 class PushCommand extends Command {
 
   use AutowireTrait;
-
-  /**
-   * The command name.
-   */
-  public const NAME = 'loco-translate:push';
-
-  /**
-   * The command aliases, keeping the former Drush names.
-   */
-  public const ALIASES = ['loco_translate:push', 'loco:push'];
 
   /**
    * PushCommand constructor.

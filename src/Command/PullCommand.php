@@ -22,23 +22,13 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
  * \Drupal\loco_translate\Drush\Commands\PullCommand, through Drush.
  */
 #[AsCommand(
-  name: self::NAME,
+  name: 'loco-translate:pull',
   description: 'Pull keys & translations from your Loco SaSS into Drupal.',
-  aliases: self::ALIASES,
+  aliases: ['loco_translate:pull', 'loco:pull'],
 )]
 class PullCommand extends Command {
 
   use AutowireTrait;
-
-  /**
-   * The command name.
-   */
-  public const NAME = 'loco-translate:pull';
-
-  /**
-   * The command aliases, keeping the former Drush names.
-   */
-  public const ALIASES = ['loco_translate:pull', 'loco:pull'];
 
   /**
    * PullCommand constructor.

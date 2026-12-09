@@ -12,8 +12,8 @@ use Symfony\Component\Console\Attribute\AsCommand;
  * Drupal core CLI (vendor/bin/dr).
  */
 #[AsCommand(
-  name: BasePullCommand::NAME,
+  name: 'loco-translate:pull',
   description: 'Pull keys & translations from your Loco SaSS into Drupal.',
-  aliases: BasePullCommand::ALIASES,
+  aliases: ['loco_translate:pull', 'loco:pull'],
 )]
 final class PullCommand extends BasePullCommand {}
