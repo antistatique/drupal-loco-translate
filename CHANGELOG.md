@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Changed
+- refactor: autowire the module services, keeping every service ID and adding class aliases for `Utility`, `TranslationsImport`, `Loco\Pull` & `Loco\Push`
 - refactor: move hook_requirements to hook_runtime_requirements, hook_update_requirements & InstallRequirementsInterface (Drupal 11.2+) keeping a legacy shim for older cores
 
 ### Removed

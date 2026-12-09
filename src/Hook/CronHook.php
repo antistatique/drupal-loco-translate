@@ -6,6 +6,7 @@ use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\loco_translate\Utility;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * Implements hook_cron().
@@ -28,6 +29,7 @@ final class CronHook {
   public function __construct(
     private readonly ConfigFactoryInterface $configFactory,
     private readonly Utility $utility,
+    #[Autowire(service: 'logger.channel.loco_translate')]
     private readonly LoggerInterface $logger,
   ) {
   }
