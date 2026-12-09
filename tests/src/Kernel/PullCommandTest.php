@@ -2,17 +2,17 @@
 
 namespace Drupal\Tests\loco_translate\Kernel;
 
-use Drupal\loco_translate\Drush\Commands\PullCommand;
+use Drupal\loco_translate\Command\PullCommand;
 use Drupal\loco_translate\Loco\Pull as LocoPull;
 use Drupal\loco_translate\TranslationsImport;
 use GuzzleHttp\Psr7\Response;
 use Loco\Http\Result\RawResult;
 use org\bovigo\vfs\vfsStream;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Prophecy\PhpUnit\ProphecyTrait;
+use Symfony\Component\Console\Tester\CommandTester;
 
 /**
  * Tests the pull Drush command.
@@ -22,8 +22,7 @@ use Prophecy\PhpUnit\ProphecyTrait;
  * @internal
  */
 #[Group('loco_translate')]
-#[CoversClass(\Drupal\loco_translate\Drush\Commands\PullCommand::class)]
-#[CoversMethod(\Drupal\loco_translate\Drush\Commands\PullCommand::class, 'pull')]
+#[CoversClass(PullCommand::class)]
 #[RunTestsInSeparateProcesses]
 final class PullCommandTest extends TranslationsTestsBase {
 
@@ -50,9 +49,9 @@ final class PullCommandTest extends TranslationsTestsBase {
   ];
 
   /**
-   * The Doctor Synchronizer commands.
+   * The Loco Translate pull command.
    *
-   * @var \Drupal\loco_translate\Drush\Commands\PullCommand
+   * @var \Drupal\loco_translate\Command\PullCommand
    */
   protected $pullCommand;
 
@@ -123,7 +122,9 @@ final class PullCommandTest extends TranslationsTestsBase {
     $this->assertEmpty($file_storage->loadMultiple());
 
     // Run the pull operation on translation english.
-    $this->pullCommand->pull('en');
+    $tester = new CommandTester($this->pullCommand);
+    $this->assertSame(PullCommand::SUCCESS, $tester->execute(['language' => 'en']));
+    $this->assertStringContainsString('Successfully imported all "en" translations from Loco.', $tester->getDisplay());
 
     // Ensure on file has been created as Drupal File Entity as Temporary.
     $files = $file_storage->loadMultiple();
