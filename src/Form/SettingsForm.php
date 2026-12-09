@@ -4,6 +4,7 @@ namespace Drupal\loco_translate\Form;
 
 use Drupal\Component\Utility\Xss;
 use Drupal\Core\Form\ConfigFormBase;
+use Drupal\Core\Form\ConfigTarget;
 use Drupal\Core\Form\FormStateInterface;
 use Loco\Http\ApiClient;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -78,13 +79,13 @@ final class SettingsForm extends ConfigFormBase {
       '#type' => 'textfield',
       '#title' => $this->t('Export key'),
       '#description' => $this->t('This key provides read-only access to your data.'),
-      '#default_value' => $config->get('api.readonly_key'),
+      '#config_target' => 'loco_translate.settings:api.readonly_key',
     ];
     $form['api']['fullaccess_key'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Full Access key'),
       '#description' => $this->t('This key provides read and write access to your data.'),
-      '#default_value' => $config->get('api.fullaccess_key'),
+      '#config_target' => 'loco_translate.settings:api.fullaccess_key',
     ];
 
     $form['automation'] = [
@@ -112,13 +113,17 @@ final class SettingsForm extends ConfigFormBase {
         86400 => $this->t('1 day'),
         604800 => $this->t('1 week'),
       ],
-      '#default_value' => $config->get('automation.push.interval'),
+      '#config_target' => 'loco_translate.settings:automation.push.interval',
     ];
     $form['automation']['push']['template'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Template'),
       '#description' => $this->t('Template file containing assets to be pushed on Loco.'),
-      '#default_value' => $config->get('automation.push.template'),
+      '#config_target' => new ConfigTarget(
+        'loco_translate.settings',
+        'automation.push.template',
+        toConfig: [self::class, 'filterTemplate'],
+      ),
       '#states' => [
         'invisible' => [
           ':input[name="automation[push][interval]"]' => ['value' => 0],
@@ -129,7 +134,7 @@ final class SettingsForm extends ConfigFormBase {
       '#type' => 'checkboxes',
       '#title' => $this->t('Language'),
       '#options' => $language_options,
-      '#default_value' => $config->get('automation.push.langcodes'),
+      '#config_target' => 'loco_translate.settings:automation.push.langcodes',
       '#states' => [
         'invisible' => [
           ':input[name="automation[push][interval]"]' => ['value' => 0],
@@ -153,13 +158,13 @@ final class SettingsForm extends ConfigFormBase {
         86400 => $this->t('1 day'),
         604800 => $this->t('1 week'),
       ],
-      '#default_value' => $config->get('automation.pull.interval'),
+      '#config_target' => 'loco_translate.settings:automation.pull.interval',
     ];
     $form['automation']['pull']['langcodes'] = [
       '#type' => 'checkboxes',
       '#title' => $this->t('Language'),
       '#options' => $language_options,
-      '#default_value' => $config->get('automation.pull.langcodes'),
+      '#config_target' => 'loco_translate.settings:automation.pull.langcodes',
       '#states' => [
         'invisible' => [
           ':input[name="automation[pull][interval]"]' => ['value' => 0],
@@ -175,7 +180,12 @@ final class SettingsForm extends ConfigFormBase {
         'fuzzy' => $this->t('Only fuzzy'),
       ],
       '#description' => $this->t('Pull translations with a specific status.'),
-      '#default_value' => $config->get('automation.pull.status') ?? 'translated',
+      '#config_target' => new ConfigTarget(
+        'loco_translate.settings',
+        'automation.pull.status',
+        [self::class, 'statusFromConfig'],
+        [self::class, 'statusToConfig'],
+      ),
       '#states' => [
         'invisible' => [
           ':input[name="automation[pull][interval]"]' => ['value' => 0],
@@ -283,28 +293,42 @@ final class SettingsForm extends ConfigFormBase {
   }
 
   /**
-   * {@inheritdoc}
+   * Strip any XSS from the push template path before saving it.
+   *
+   * @param string|null $template
+   *   The submitted template path.
+   *
+   * @return string
+   *   The filtered template path.
    */
-  public function submitForm(array &$form, FormStateInterface $form_state) {
-    $values = $form_state->getValues();
-    $values['automation']['push']['template'] = Xss::filter($values['automation']['push']['template']);
+  public static function filterTemplate(?string $template): string {
+    return Xss::filter((string) $template);
+  }
 
-    $config = $this->config('loco_translate.settings');
-    $config->set('api.readonly_key', $values['readonly_key'])->save();
-    $config->set('api.fullaccess_key', $values['fullaccess_key'])->save();
+  /**
+   * Map the stored pull status to the form value.
+   *
+   * @param string|null $status
+   *   The stored status, NULL when all translations are pulled.
+   *
+   * @return string
+   *   The form value.
+   */
+  public static function statusFromConfig(?string $status): string {
+    return $status ?? '_none';
+  }
 
-    // Push config.
-    $config->set('automation.push.interval', $values['automation']['push']['interval'])->save();
-    $config->set('automation.push.template', $values['automation']['push']['template'])->save();
-    $config->set('automation.push.langcodes', $values['automation']['push']['langcodes'])->save();
-
-    // Pull config.
-    $config->set('automation.pull.interval', $values['automation']['pull']['interval'])->save();
-    $config->set('automation.pull.langcodes', $values['automation']['pull']['langcodes'])->save();
-    $status = $values['automation']['pull']['status'] != '_none' ? $values['automation']['pull']['status'] : NULL;
-    $config->set('automation.pull.status', $status)->save();
-
-    parent::submitForm($form, $form_state);
+  /**
+   * Map the submitted pull status to the stored value.
+   *
+   * @param string $status
+   *   The submitted status.
+   *
+   * @return string|null
+   *   The status to store, NULL to pull all translations.
+   */
+  public static function statusToConfig(string $status): ?string {
+    return $status !== '_none' ? $status : NULL;
   }
 
 }

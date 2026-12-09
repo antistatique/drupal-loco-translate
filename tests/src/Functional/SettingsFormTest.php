@@ -60,4 +60,37 @@ class SettingsFormTest extends BrowserTestBase {
     $this->assertSession()->statusCodeEquals(200);
   }
 
+  /**
+   * Ensure the settings are saved through the #config_target elements.
+   */
+  public function testSaveSettings() {
+    $this->drupalLogin($this->drupalCreateUser(['administer loco translate']));
+    $template = \Drupal::service('extension.list.module')->getPath('loco_translate_test') . '/responses/export-200.po';
+
+    $this->drupalGet('admin/config/regional/loco_translate/settings');
+    $this->assertSession()->fieldValueEquals('automation[pull][status]', 'translated');
+
+    $this->submitForm([
+      'automation[push][interval]' => '3600',
+      'automation[push][template]' => $template,
+      'automation[push][langcodes][en]' => TRUE,
+      'automation[pull][interval]' => '86400',
+      'automation[pull][langcodes][en]' => TRUE,
+      'automation[pull][status]' => '_none',
+    ], 'Save configuration');
+    $this->assertSession()->pageTextContains('The configuration options have been saved.');
+
+    $config = $this->config('loco_translate.settings');
+    $this->assertSame(3600, $config->get('automation.push.interval'));
+    $this->assertSame($template, $config->get('automation.push.template'));
+    $this->assertSame('en', $config->get('automation.push.langcodes.en'));
+    $this->assertSame(86400, $config->get('automation.pull.interval'));
+    $this->assertSame('en', $config->get('automation.pull.langcodes.en'));
+    $this->assertNull($config->get('automation.pull.status'));
+
+    // A NULL status (all translations) is shown as "All" in the form.
+    $this->drupalGet('admin/config/regional/loco_translate/settings');
+    $this->assertSession()->fieldValueEquals('automation[pull][status]', '_none');
+  }
+
 }

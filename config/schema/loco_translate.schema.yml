@@ -1,6 +1,8 @@
 loco_translate.settings:
   type: config_object
   label: 'Loco translate settings'
+  constraints:
+    FullyValidatable: ~
   mapping:
     api:
       type: mapping
@@ -9,9 +11,13 @@ loco_translate.settings:
         fullaccess_key:
           type: string
           label: 'Full Access API Key'
+          constraints:
+            NotNull: []
         readonly_key:
           type: string
           label: 'Export API Key'
+          constraints:
+            NotNull: []
     automation:
       type: mapping
       label: 'Automation'
@@ -23,6 +29,9 @@ loco_translate.settings:
             interval:
               type: integer
               label: 'Interval'
+              constraints:
+                Range:
+                  min: 0
             langcodes:
               type: sequence
               label: 'Langcodes'
@@ -32,6 +41,8 @@ loco_translate.settings:
             template:
               type: string
               label: 'Template'
+              constraints:
+                NotNull: []
         pull:
           type: mapping
           label: 'Import'
@@ -39,6 +50,9 @@ loco_translate.settings:
             interval:
               type: integer
               label: 'Interval'
+              constraints:
+                Range:
+                  min: 0
             langcodes:
               type: sequence
               label: 'Langcodes'
@@ -48,3 +62,10 @@ loco_translate.settings:
             status:
               type: string
               label: 'Status'
+              # NULL pulls all translations.
+              nullable: true
+              constraints:
+                Choice:
+                  choices:
+                    - translated
+                    - fuzzy
