@@ -8,6 +8,7 @@ use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * Implements hook_help().
@@ -31,6 +32,7 @@ final class HelpHook {
   public function __construct(
     private readonly ModuleHandlerInterface $moduleHandler,
     private readonly ConfigFactoryInterface $configFactory,
+    #[Autowire(service: 'plugin.manager.filter')]
     private readonly ?PluginManagerInterface $filterManager = NULL,
   ) {
   }
