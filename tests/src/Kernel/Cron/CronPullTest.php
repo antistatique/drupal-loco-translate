@@ -13,6 +13,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversFunction;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Prophecy\Argument;
 use Prophecy\PhpUnit\ProphecyTrait;
@@ -245,9 +246,14 @@ class CronPullTest extends KernelTestBase {
   }
 
   /**
-   * Removing the locale.settings.translation.path should throw an error.
+   * The deprecated loco_translate_cron_pull() still calls CronHook::pull().
+   *
+   * @group legacy
    */
-  public function testCronPullWithoutTranslationDirDestination() {
+  #[IgnoreDeprecations]
+  public function testLegacyCronPullWithoutTranslationDirDestination() {
+    $this->expectDeprecation('loco_translate_cron_pull() is deprecated in loco_translate:3.0.11 and is removed from loco_translate:4.0.0. Use \Drupal\loco_translate\Hook\CronHook::pull() instead. See https://www.drupal.org/node/3619765');
+
     \Drupal::configFactory()->getEditable('locale.settings')
       ->set('translation.path', '')
       ->save();

@@ -44,31 +44,35 @@ function loco_translate_help($route_name, RouteMatchInterface $route_match) {
 /**
  * Pull assets & translations from Loco.
  *
- * Legacy wrapper kept for backward compatibility, see CronHook::pull().
- *
  * @param string $langcode
  *   The langcode to pull from.
  * @param array $settings
  *   The configurations needed to pull from Loco.
  *
- * @see \Drupal\loco_translate\Hook\CronHook::pull()
+ * @deprecated in loco_translate:3.0.11 and is removed from loco_translate:4.0.0.
+ *   Use \Drupal\loco_translate\Hook\CronHook::pull() instead.
+ *
+ * @see https://www.drupal.org/node/3619765
  */
 function loco_translate_cron_pull($langcode, array $settings) {
+  @trigger_error('loco_translate_cron_pull() is deprecated in loco_translate:3.0.11 and is removed from loco_translate:4.0.0. Use \Drupal\loco_translate\Hook\CronHook::pull() instead. See https://www.drupal.org/node/3619765', E_USER_DEPRECATED);
   \Drupal::service(CronHook::class)->pull($langcode, $settings);
 }
 
 /**
  * Push assets & translations to Loco.
  *
- * Legacy wrapper kept for backward compatibility, see CronHook::push().
- *
  * @param string $langcode
  *   The langcode to push from.
  * @param array $settings
  *   The configurations needed to push on Loco.
  *
- * @see \Drupal\loco_translate\Hook\CronHook::push()
+ * @deprecated in loco_translate:3.0.11 and is removed from loco_translate:4.0.0.
+ *   Use \Drupal\loco_translate\Hook\CronHook::push() instead.
+ *
+ * @see https://www.drupal.org/node/3619765
  */
 function loco_translate_cron_push($langcode, array $settings) {
+  @trigger_error('loco_translate_cron_push() is deprecated in loco_translate:3.0.11 and is removed from loco_translate:4.0.0. Use \Drupal\loco_translate\Hook\CronHook::push() instead. See https://www.drupal.org/node/3619765', E_USER_DEPRECATED);
   \Drupal::service(CronHook::class)->push($langcode, $settings);
 }

@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - refactor: autowire the module services, keeping every service ID and adding class aliases for `Utility`, `TranslationsImport`, `Loco\Pull` & `Loco\Push`
 - refactor: move hook_requirements to hook_runtime_requirements, hook_update_requirements & InstallRequirementsInterface (Drupal 11.2+) keeping a legacy shim for older cores
 
+### Deprecated
+- deprecate `loco_translate_cron_pull()` & `loco_translate_cron_push()` in favor of `CronHook::pull()` & `CronHook::push()`, removed from 4.0.0
+
 ### Removed
 - ci: remove the abandoned PHP Copy/Paste Detector (phpcpd) job, tool and docs
 
