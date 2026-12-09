@@ -37,17 +37,16 @@ class LocoPullTest extends UnitTestCase {
   /**
    * A mock of Loco SDK API client.
    *
-   * @var \Loco\Http\ApiClient
+   * @var \Prophecy\Prophecy\ObjectProphecy<\Loco\Http\ApiClient>
    */
   private $apiClient;
 
   /**
    * {@inheritdoc}
    */
-  public function setUp(): void {
+  protected function setUp(): void {
     parent::setUp();
 
-    /** @var \Drupal\loco_translate\Utility|\Prophecy\Prophecy\ProphecyInterface $language_manager */
     $utility = $this->prophesize(Utility::class);
     $utility->isLangcodeEnabled(Argument::any())
       ->willReturn(TRUE);

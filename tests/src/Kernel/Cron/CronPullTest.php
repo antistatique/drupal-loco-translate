@@ -64,7 +64,7 @@ class CronPullTest extends KernelTestBase {
   /**
    * {@inheritdoc}
    */
-  public function setUp(): void {
+  protected function setUp(): void {
     parent::setUp();
 
     $this->installSchema('file', ['file_usage']);
@@ -90,7 +90,6 @@ class CronPullTest extends KernelTestBase {
     $this->cronConfig->set('automation.pull.interval', 3600)->save();
     $this->cronConfig->set('automation.pull.langcodes', ['en' => 'en'])->save();
 
-    /** @var \Drupal\Core\State\StateInterface $state */
     $this->state = $this->container->get('state');
 
     // Pretend that cron(s) has never been run.

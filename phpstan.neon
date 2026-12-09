@@ -2,10 +2,19 @@ includes:
   - phar://phpstan.phar/conf/bleedingEdge.neon
 
 parameters:
-  level: 1
+  level: 2
   reportUnmatchedIgnoredErrors: false
   ignoreErrors:
     # InstallRequirementsInterface only exists since Drupal 11.2.
     -
       message: '#unknown interface Drupal\\Core\\Extension\\InstallRequirementsInterface#'
       path: src/Install/Requirements/LocoTranslateRequirements.php
+    # RequirementSeverity only exists since Drupal 11.2.
+    -
+      message: '#invalid return type Drupal\\Core\\Extension\\Requirement\\RequirementSeverity#'
+      path: src/Hook/RequirementsHook.php
+    # Prophecy builds method prophecies through ObjectProphecy::__call(), which
+    # PHPStan cannot resolve without the phpstan-prophecy extension.
+    -
+      message: '#^Call to an undefined method Prophecy\\Prophecy\\ObjectProphecy<.+>::\w+\(\)\.$#'
+      path: tests/src/*

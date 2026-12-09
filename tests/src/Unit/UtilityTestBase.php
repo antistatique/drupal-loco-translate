@@ -26,7 +26,7 @@ abstract class UtilityTestBase extends UnitTestCase {
   /**
    * The state mocked service.
    *
-   * @var \Drupal\Core\State\StateInterface
+   * @var \Prophecy\Prophecy\ObjectProphecy<\Drupal\Core\State\StateInterface>
    */
   protected $state;
 
@@ -52,9 +52,7 @@ abstract class UtilityTestBase extends UnitTestCase {
       'locked'    => FALSE,
     ]);
 
-    /** @var \Drupal\Core\Language\LanguageManagerInterface|\Prophecy\Prophecy\ProphecyInterface $language_manager */
     $language_manager = $this->prophesize(LanguageManagerInterface::class);
-    /** @var \Drupal\Core\State\StateInterface|\Prophecy\Prophecy\ProphecyInterface $state */
     $this->state = $this->prophesize(StateInterface::class);
 
     $this->utility = new Utility($language_manager->reveal(), $this->state->reveal());

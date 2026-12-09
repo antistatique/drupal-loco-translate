@@ -2,6 +2,7 @@
 
 namespace Drupal\Tests\loco_translate\Kernel;
 
+use Drupal\file\FileInterface;
 use Drupal\loco_translate\Command\PullCommand;
 use Drupal\loco_translate\Loco\Pull as LocoPull;
 use Drupal\loco_translate\TranslationsImport;
@@ -31,7 +32,7 @@ final class PullCommandTest extends TranslationsTestsBase {
   /**
    * The Loco translations pull manager.
    *
-   * @var \Drupal\loco_translate\Loco\Pull
+   * @var \Prophecy\Prophecy\ObjectProphecy<\Drupal\loco_translate\Loco\Pull>
    */
   private $locoPull;
 
@@ -130,6 +131,7 @@ final class PullCommandTest extends TranslationsTestsBase {
     $files = $file_storage->loadMultiple();
     $this->assertCount(1, $files);
     $file = reset($files);
+    $this->assertInstanceOf(FileInterface::class, $file);
     $this->assertFalse($file->isPermanent());
 
     // Ensure propre translation has been imported.

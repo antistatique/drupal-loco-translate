@@ -22,7 +22,7 @@ class TranslationsImportTest extends TranslationsTestsBase {
   /**
    * The directory of tests .po files.
    *
-   * @var array
+   * @var string
    */
   protected $translationsPath;
 
@@ -49,10 +49,8 @@ class TranslationsImportTest extends TranslationsTestsBase {
   protected function setUp(): void {
     parent::setUp();
 
-    /** @var \Drupal\loco_translate\TranslationsImport $translationsImport */
     $this->translationsImport = $this->container->get('loco_translate.translations.import');
 
-    /** @var string $translationsPath */
     $this->translationsPath = \Drupal::service('extension.list.module')->getPath('loco_translate_test') . DIRECTORY_SEPARATOR . 'assets';
   }
 
