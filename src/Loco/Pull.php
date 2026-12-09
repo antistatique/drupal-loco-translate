@@ -6,6 +6,7 @@ use Drupal\loco_translate\Exception\LocoApiException;
 use Drupal\loco_translate\Exception\LocoTranslateException;
 use Drupal\loco_translate\Utility;
 use Loco\Http\ApiClient;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * Pull asset(s) & translation(s) from Loco to Drupal.
@@ -21,6 +22,7 @@ class Pull {
    *   Utility methods for Loco Translate.
    */
   public function __construct(
+    #[Autowire(service: 'loco_translate.api_client.read_only')]
     private ApiClient $client,
     protected Utility $utility,
   ) {}

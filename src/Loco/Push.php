@@ -5,6 +5,7 @@ namespace Drupal\loco_translate\Loco;
 use Drupal\loco_translate\Exception\LocoApiException;
 use Drupal\loco_translate\Exception\LocoTranslateException;
 use Loco\Http\ApiClient;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * Push/Upload asset(s) & translation(s) to Loco.
@@ -18,6 +19,7 @@ class Push {
    *   Loco Api Client.
    */
   public function __construct(
+    #[Autowire(service: 'loco_translate.api_client.full_access')]
     private ApiClient $client,
   ) {}
 

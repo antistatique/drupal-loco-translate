@@ -27,8 +27,6 @@ médecin
 médecins
 normalised
 overrided
-PHPCPD
-phpcpd
 Porject
 propre
 reacheable

@@ -2,9 +2,8 @@ services:
 
   loco_translate.utility:
     class: Drupal\loco_translate\Utility
-    arguments:
-      - '@language_manager'
-      - '@state'
+    autowire: true
+  Drupal\loco_translate\Utility: '@loco_translate.utility'
 
   loco_translate.api_client.read_only:
     class: \Loco\Http\ApiClient
@@ -18,24 +17,22 @@ services:
 
   loco_translate.translations.import:
     class: \Drupal\loco_translate\TranslationsImport
-    arguments:
-      - '@loco_translate.utility'
-      - '@module_handler'
+    autowire: true
+  Drupal\loco_translate\TranslationsImport: '@loco_translate.translations.import'
 
   loco_translate.loco_api.push:
     class: \Drupal\loco_translate\Loco\Push
-    arguments:
-      - '@loco_translate.api_client.full_access'
+    autowire: true
+  Drupal\loco_translate\Loco\Push: '@loco_translate.loco_api.push'
 
   loco_translate.loco_api.pull:
     class: \Drupal\loco_translate\Loco\Pull
-    arguments:
-      - '@loco_translate.api_client.read_only'
-      - '@loco_translate.utility'
+    autowire: true
+  Drupal\loco_translate\Loco\Pull: '@loco_translate.loco_api.pull'
 
   loco_translate.twig.loco_export:
     class: Drupal\loco_translate\TwigExtension\LocoExport
-    arguments: ['@config.factory']
+    autowire: true
     tags:
       - { name: twig.extension }
 
@@ -50,20 +47,12 @@ services:
 
   Drupal\loco_translate\Hook\CronHook:
     class: Drupal\loco_translate\Hook\CronHook
-    arguments:
-      - '@config.factory'
-      - '@loco_translate.utility'
-      - '@logger.channel.loco_translate'
+    autowire: true
 
   Drupal\loco_translate\Hook\HelpHook:
     class: Drupal\loco_translate\Hook\HelpHook
-    arguments:
-      - '@module_handler'
-      - '@config.factory'
-      # Optional: the Filter module is not a dependency.
-      - '@?plugin.manager.filter'
+    autowire: true
 
   Drupal\loco_translate\Hook\RequirementsHook:
     class: Drupal\loco_translate\Hook\RequirementsHook
-    arguments:
-      - '@config.factory'
+    autowire: true
