@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - refactor: move hook_requirements to hook_runtime_requirements, hook_update_requirements & InstallRequirementsInterface (Drupal 11.2+) keeping a legacy shim for older cores
 
+### Removed
+- ci: remove the abandoned PHP Copy/Paste Detector (phpcpd) job, tool and docs
+
 ### Fixed
 - fix: remove the deprecated REQUIREMENT_ERROR constant usages (removed from Drupal 12)
 - fix: the Full Access API key requirement link to the settings form was empty
