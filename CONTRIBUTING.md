@@ -54,7 +54,7 @@ Run testing by stopping at first failure using the following command:
 
 During Docker build, the following Static Analyzers will be installed on the Docker `drupal` via Composer:
 
-- `drupal/coder^8.3.1`  (including `squizlabs/php_codesniffer` & `phpstan/phpstan`),
+- `drupal/coder^9`  (including `squizlabs/php_codesniffer` & `phpstan/phpstan`),
 
 The following Analyzer will be downloaded & installed as PHAR:
 
