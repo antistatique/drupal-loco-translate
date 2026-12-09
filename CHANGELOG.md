@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Changed
+- refactor: port the Drush commands to Symfony Console commands in `src/Command` for the Drupal core CLI (`vendor/bin/dr`), with thin Drush wrappers in `src/Drush/Commands`, and remove the deprecated `drush.services.yml`
 - build(deps): require `loco/loco` ^2.0.14 instead of `*` with a conflict rule
 - build(deps): require `drupal/coder` ^9 only
 - refactor: remove the leading backslash of class names in `loco_translate.services.yml`

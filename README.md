@@ -88,9 +88,12 @@ Configure your API Keys - as required by Loco - by adding the following code in 
   $config['loco_translate.settings']['api']['fullaccess_key'] = 'YOUR-KEY-HERE';
   ```
 
-## Exposed Drush Commands
+## Exposed Commands
 
-This module is shipped with drush commands to assist you in your workflow.
+This module is shipped with commands to assist you in your workflow. They are
+available through Drush and, since Drupal 11.4, through the Drupal core CLI
+(`vendor/bin/dr`), as `loco-translate:push` & `loco-translate:pull` or their
+`loco:push` & `loco:pull` aliases.
 
 ### Push Command
 
