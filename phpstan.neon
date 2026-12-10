@@ -2,7 +2,7 @@ includes:
   - phar://phpstan.phar/conf/bleedingEdge.neon
 
 parameters:
-  level: 2
+  level: 5
   reportUnmatchedIgnoredErrors: false
   ignoreErrors:
     # InstallRequirementsInterface only exists since Drupal 11.2.

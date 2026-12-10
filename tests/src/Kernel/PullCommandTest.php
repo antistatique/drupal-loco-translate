@@ -2,7 +2,7 @@
 
 namespace Drupal\Tests\loco_translate\Kernel;
 
-use Drupal\file\FileInterface;
+use Drupal\file\Entity\File;
 use Drupal\loco_translate\Command\PullCommand;
 use Drupal\loco_translate\Loco\Pull as LocoPull;
 use Drupal\loco_translate\TranslationsImport;
@@ -118,9 +118,8 @@ final class PullCommandTest extends TranslationsTestsBase {
     $this->assertNull($source);
 
     // Ensure there is no Drupal File Entity.
-    $file_storage = $this->container->get('entity_type.manager')
-      ->getStorage('file');
-    $this->assertEmpty($file_storage->loadMultiple());
+    $files = File::loadMultiple();
+    $this->assertEmpty($files);
 
     // Run the pull operation on translation english.
     $tester = new CommandTester($this->pullCommand);
@@ -128,10 +127,9 @@ final class PullCommandTest extends TranslationsTestsBase {
     $this->assertStringContainsString('Successfully imported all "en" translations from Loco.', $tester->getDisplay());
 
     // Ensure on file has been created as Drupal File Entity as Temporary.
-    $files = $file_storage->loadMultiple();
+    $files = File::loadMultiple();
     $this->assertCount(1, $files);
     $file = reset($files);
-    $this->assertInstanceOf(FileInterface::class, $file);
     $this->assertFalse($file->isPermanent());
 
     // Ensure propre translation has been imported.

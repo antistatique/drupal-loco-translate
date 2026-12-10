@@ -56,7 +56,7 @@ class Utility {
    *
    * @param string $langcode
    *   The locale to use.
-   * @param string $time
+   * @param int|string $time
    *   The time to save.
    */
   public function setLastPull($langcode, $time) {
@@ -70,7 +70,7 @@ class Utility {
    *
    * @param string $langcode
    *   The locale to use.
-   * @param string $time
+   * @param int|string $time
    *   The time to save.
    */
   public function setLastPush($langcode, $time) {

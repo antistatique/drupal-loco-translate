@@ -5,8 +5,8 @@ namespace Drupal\loco_translate\Form;
 use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Language\LanguageManagerInterface;
 use Drupal\file\FileRepositoryInterface;
-use Drupal\language\ConfigurableLanguageManagerInterface;
 use Drupal\loco_translate\Loco\Pull as LocoPull;
 use Drupal\loco_translate\TranslationsImport;
 use Drupal\loco_translate\Utility;
@@ -38,8 +38,8 @@ final class PullForm extends FormBase {
    *
    * @param \Drupal\loco_translate\Utility $utility
    *   The Utility service of Loco Translate.
-   * @param \Drupal\language\ConfigurableLanguageManagerInterface $languageManager
-   *   The configurable language manager.
+   * @param \Drupal\Core\Language\LanguageManagerInterface $languageManager
+   *   The language manager.
    * @param \Drupal\Core\File\FileSystemInterface $fileSystem
    *   The file system service.
    * @param \Drupal\file\FileRepositoryInterface $fileRepository
@@ -51,7 +51,7 @@ final class PullForm extends FormBase {
    */
   public function __construct(
     protected Utility $utility,
-    protected ConfigurableLanguageManagerInterface $languageManager,
+    protected LanguageManagerInterface $languageManager,
     protected FileSystemInterface $fileSystem,
     protected FileRepositoryInterface $fileRepository,
     protected LocoPull $locoPull,

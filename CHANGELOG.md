@@ -6,7 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Changed
-- ci(phpstan): raise PHPStan from level 1 to level 2
+- ci(phpstan): raise PHPStan from level 1 to level 5
 - test: make every test setUp() method protected
 - refactor: move the cron pull & push logic from `inc/*.inc` into the OOP `CronHook`, keeping `loco_translate_cron_pull()` & `loco_translate_cron_push()` as legacy wrappers in `loco_translate.module`
 - refactor: port the Drush commands to Symfony Console commands in `src/Command` for the Drupal core CLI (`vendor/bin/dr`), with thin Drush wrappers in `src/Drush/Commands`, and remove the deprecated `drush.services.yml`
