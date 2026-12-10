@@ -165,7 +165,7 @@ final class OverviewController extends ControllerBase {
       $this->cache->set('loco_translate.cache.api.locales', $locales, CacheBackendInterface::CACHE_PERMANENT);
 
       // Get the Loco Assets.
-      $assets = $client->getAssets();
+      $assets = $client->getAssets([]);
       $this->cache->set('loco_translate.cache.api.assets', $assets, CacheBackendInterface::CACHE_PERMANENT);
 
       // Get the Loco Status.

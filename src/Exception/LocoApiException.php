@@ -36,7 +36,7 @@ final class LocoApiException extends \Exception {
   /**
    * Download from Loco API has failed.
    *
-   * @param Loco\Http\Result\RawResult $raw_result
+   * @param \Loco\Http\Result\RawResult $raw_result
    *   A Loco response message.
    *
    * @return LocoApiException

@@ -37,17 +37,16 @@ class LocoPullTest extends UnitTestCase {
   /**
    * A mock of Loco SDK API client.
    *
-   * @var \Loco\Http\ApiClient
+   * @var \Prophecy\Prophecy\ObjectProphecy<\Loco\Http\ApiClient>
    */
   private $apiClient;
 
   /**
    * {@inheritdoc}
    */
-  public function setUp(): void {
+  protected function setUp(): void {
     parent::setUp();
 
-    /** @var \Drupal\loco_translate\Utility|\Prophecy\Prophecy\ProphecyInterface $language_manager */
     $utility = $this->prophesize(Utility::class);
     $utility->isLangcodeEnabled(Argument::any())
       ->willReturn(TRUE);
@@ -103,10 +102,6 @@ class LocoPullTest extends UnitTestCase {
    * Ensures pull failures without a status throw an API exception.
    */
   public function testPullFromLocoToDrupalSucessNoStatus() {
-    $data = file_get_contents(__DIR__ . '/../../modules/loco_translate_test/responses/export-404.po');
-    $response = new Response(404, [], $data);
-    $response = RawResult::fromResponse($response);
-
     // Ony any non-200 HTTP response, Guzzle will throw an exception.
     $this->apiClient->exportLocale([
       'ext' => 'po',
@@ -124,10 +119,6 @@ class LocoPullTest extends UnitTestCase {
    * Ensures pull failures with a status throw an API exception.
    */
   public function testPullFromLocoToDrupalException() {
-    $data = file_get_contents(__DIR__ . '/../../modules/loco_translate_test/responses/export-404.po');
-    $response = new Response(404, [], $data);
-    $response = RawResult::fromResponse($response);
-
     // Ony any non-200 HTTP response, Guzzle will throw an exception.
     $this->apiClient->exportLocale([
       'ext' => 'po',

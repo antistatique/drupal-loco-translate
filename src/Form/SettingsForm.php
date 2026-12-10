@@ -17,9 +17,9 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 final class SettingsForm extends ConfigFormBase {
 
   /**
-   * The configurable language manager.
+   * The language manager.
    *
-   * @var \Drupal\language\ConfigurableLanguageManagerInterface
+   * @var \Drupal\Core\Language\LanguageManagerInterface
    */
   protected $languageManager;
 
@@ -236,7 +236,6 @@ final class SettingsForm extends ConfigFormBase {
     ]);
 
     try {
-      /** @var \GuzzleHttp\Command\Result */
       $client->authVerify();
     }
     catch (\Exception $e) {

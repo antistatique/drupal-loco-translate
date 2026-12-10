@@ -34,7 +34,7 @@ class CronPushTest extends KernelTestBase {
    *
    * The path should not end with a leading directory separator.
    *
-   * @var array
+   * @var string
    */
   protected $translationsPath;
 
@@ -66,13 +66,12 @@ class CronPushTest extends KernelTestBase {
   /**
    * {@inheritdoc}
    */
-  public function setUp(): void {
+  protected function setUp(): void {
     parent::setUp();
 
     // Get the editable configurations.
     $this->cronConfig = \Drupal::configFactory()->getEditable('loco_translate.settings');
 
-    /** @var string $translationsPath */
     $this->translationsPath = \Drupal::service('extension.list.module')->getPath('loco_translate_test') . DIRECTORY_SEPARATOR . 'assets';
 
     // Save the default push configurations.
@@ -80,7 +79,6 @@ class CronPushTest extends KernelTestBase {
     $this->cronConfig->set('automation.push.template', $this->translationsPath . '/en.po')->save();
     $this->cronConfig->set('automation.push.langcodes', ['en' => 'en'])->save();
 
-    /** @var \Drupal\Core\State\StateInterface $state */
     $this->state = $this->container->get('state');
 
     // Pretend that cron(s) has never been run.

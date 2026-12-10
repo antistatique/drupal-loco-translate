@@ -34,14 +34,14 @@ class LocoPushTest extends UnitTestCase {
   /**
    * A mock of Loco SDK API client.
    *
-   * @var \Loco\Http\ApiClient
+   * @var \Prophecy\Prophecy\ObjectProphecy<\Loco\Http\ApiClient>
    */
   private $apiClient;
 
   /**
    * {@inheritdoc}
    */
-  public function setUp(): void {
+  protected function setUp(): void {
     parent::setUp();
 
     // Mock a fake Loco API Client.

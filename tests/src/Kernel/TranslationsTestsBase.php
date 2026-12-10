@@ -38,7 +38,6 @@ abstract class TranslationsTestsBase extends KernelTestBase {
 
     $this->setUpLanguages();
 
-    /** @var \Drupal\locale\StringStorageInterface $localStorage */
     $this->localStorage = $this->container->get('locale.storage');
   }
 

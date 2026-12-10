@@ -7,6 +7,7 @@ use Drupal\loco_translate\Hook\HelpHook;
 use Drupal\loco_translate\Loco\Pull;
 use Drupal\loco_translate\Loco\Push;
 use Drupal\loco_translate\TranslationsImport;
+use Drupal\loco_translate\TwigExtension\LocoExport;
 use Drupal\loco_translate\Utility;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -46,19 +47,17 @@ class ServicesTest extends KernelTestBase {
     ];
 
     foreach ($aliases as $id => $class) {
-      $service = $this->container->get($id);
-      $this->assertInstanceOf($class, $service);
-      $this->assertSame($service, $this->container->get($class));
+      $this->assertSame($this->container->get($id), $this->container->get($class));
     }
 
-    $this->assertNotNull($this->container->get('loco_translate.twig.loco_export'));
+    $this->assertTrue($this->container->get('twig')->hasExtension(LocoExport::class));
   }
 
   /**
    * The help hook works without the optional Filter module.
    */
   public function testHelpHookWithoutFilterModule(): void {
-    $this->assertFalse($this->container->has('plugin.manager.filter'));
+    $this->assertFalse($this->container->get('module_handler')->moduleExists('filter'));
     $this->assertNull($this->getFilterManager());
   }
 
