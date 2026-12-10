@@ -3,14 +3,17 @@
 namespace Drupal\Tests\loco_translate\Kernel\Cron;
 
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\loco_translate\Hook\CronHook;
 use Drupal\loco_translate\Loco\Pull as LocoPull;
 use Drupal\loco_translate\TranslationsImport;
 use GuzzleHttp\Psr7\Response;
 use Loco\Http\Result\RawResult;
 use org\bovigo\vfs\vfsStream;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversFunction;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Prophecy\Argument;
 use Prophecy\PhpUnit\ProphecyTrait;
@@ -18,11 +21,12 @@ use Prophecy\PhpUnit\ProphecyTrait;
 /**
  * Cover the Pull hook_cron exposed by Loco Translate.
  *
- * @see loco_translate_cron_pull
+ * @see \Drupal\loco_translate\Hook\CronHook::pull()
  *
  * @group loco_translate
  */
 #[Group('loco_translate')]
+#[CoversClass(CronHook::class)]
 #[CoversFunction('loco_translate_cron')]
 #[CoversFunction('loco_translate_cron_pull')]
 #[RunTestsInSeparateProcesses]
@@ -242,9 +246,14 @@ class CronPullTest extends KernelTestBase {
   }
 
   /**
-   * Removing the locale.settings.translation.path should throw an error.
+   * The deprecated loco_translate_cron_pull() still calls CronHook::pull().
+   *
+   * @group legacy
    */
-  public function testCronPullWithoutTranslationDirDestination() {
+  #[IgnoreDeprecations]
+  public function testLegacyCronPullWithoutTranslationDirDestination() {
+    $this->expectDeprecation('loco_translate_cron_pull() is deprecated in loco_translate:3.0.11 and is removed from loco_translate:4.0.0. Use \Drupal\loco_translate\Hook\CronHook::pull() instead. See https://www.drupal.org/node/3619765');
+
     \Drupal::configFactory()->getEditable('locale.settings')
       ->set('translation.path', '')
       ->save();
@@ -271,6 +280,33 @@ class CronPullTest extends KernelTestBase {
       'interval' => 1602738908,
       'langcodes' => ['en' => 'en'],
     ]);
+  }
+
+  /**
+   * The OOP CronHook::pull() should throw when the destination is missing.
+   */
+  public function testCronHookPullWithoutTranslationDirDestination() {
+    \Drupal::configFactory()->getEditable('locale.settings')
+      ->set('translation.path', '')
+      ->save();
+
+    $data = file_get_contents(\Drupal::service('extension.list.module')->getPath('loco_translate_test') . '/responses/export-200.po');
+    $response = RawResult::fromResponse(new Response(200, [], $data));
+
+    // Mock the loco pull manager to prevent any API call.
+    $loco_pull = $this->prophesize(LocoPull::class);
+    $loco_pull->fromLocoToDrupal('en', Argument::any())->willReturn($response)->shouldBeCalled();
+    $this->container->set('loco_translate.loco_api.pull', $loco_pull->reveal());
+
+    // Mock the Translations importer.
+    $translation_import = $this->prophesize(TranslationsImport::class);
+    $translation_import->fromFile(Argument::type('string'), Argument::type('string'))->shouldNotBeCalled();
+    $this->container->set('loco_translate.translations.import', $translation_import->reveal());
+
+    $this->expectException(\RuntimeException::class);
+    $this->expectExceptionMessage('Download error. Could not move downloaded file from Loco to destination translations://.');
+
+    $this->container->get(CronHook::class)->pull('en', []);
   }
 
 }

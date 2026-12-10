@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Changed
+- refactor: move the cron pull & push logic from `inc/*.inc` into the OOP `CronHook`, keeping `loco_translate_cron_pull()` & `loco_translate_cron_push()` as legacy wrappers in `loco_translate.module`
 - refactor: port the Drush commands to Symfony Console commands in `src/Command` for the Drupal core CLI (`vendor/bin/dr`), with thin Drush wrappers in `src/Drush/Commands`, and remove the deprecated `drush.services.yml`
 - build(deps): require `loco/loco` ^2.0.14 instead of `*` with a conflict rule
 - build(deps): require `drupal/coder` ^9 only
@@ -13,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - refactor: save the settings form through `#config_target` and make `loco_translate.settings` fully validatable
 - refactor: autowire the module services, keeping every service ID and adding class aliases for `Utility`, `TranslationsImport`, `Loco\Pull` & `Loco\Push`
 - refactor: move hook_requirements to hook_runtime_requirements, hook_update_requirements & InstallRequirementsInterface (Drupal 11.2+) keeping a legacy shim for older cores
+
+### Deprecated
+- deprecate `loco_translate_cron_pull()` & `loco_translate_cron_push()` in favor of `CronHook::pull()` & `CronHook::push()`, removed from 4.0.0
 
 ### Removed
 - ci: remove the abandoned PHP Copy/Paste Detector (phpcpd) job, tool and docs

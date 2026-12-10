@@ -5,9 +5,6 @@
  * Primary module hooks for Loco Translate module.
  */
 
-require_once 'inc/cron_pull.inc';
-require_once 'inc/cron_push.inc';
-
 use Drupal\Core\Hook\Attribute\LegacyHook;
 use Drupal\Core\Routing\RouteMatchInterface;
 use Drupal\loco_translate\Hook\CronHook;
@@ -42,4 +39,40 @@ function loco_translate_cron() {
 #[LegacyHook]
 function loco_translate_help($route_name, RouteMatchInterface $route_match) {
   return \Drupal::service(HelpHook::class)($route_name, $route_match);
+}
+
+/**
+ * Pull assets & translations from Loco.
+ *
+ * @param string $langcode
+ *   The langcode to pull from.
+ * @param array $settings
+ *   The configurations needed to pull from Loco.
+ *
+ * @deprecated in loco_translate:3.0.11 and is removed from loco_translate:4.0.0.
+ *   Use \Drupal\loco_translate\Hook\CronHook::pull() instead.
+ *
+ * @see https://www.drupal.org/node/3619765
+ */
+function loco_translate_cron_pull($langcode, array $settings) {
+  @trigger_error('loco_translate_cron_pull() is deprecated in loco_translate:3.0.11 and is removed from loco_translate:4.0.0. Use \Drupal\loco_translate\Hook\CronHook::pull() instead. See https://www.drupal.org/node/3619765', E_USER_DEPRECATED);
+  \Drupal::service(CronHook::class)->pull($langcode, $settings);
+}
+
+/**
+ * Push assets & translations to Loco.
+ *
+ * @param string $langcode
+ *   The langcode to push from.
+ * @param array $settings
+ *   The configurations needed to push on Loco.
+ *
+ * @deprecated in loco_translate:3.0.11 and is removed from loco_translate:4.0.0.
+ *   Use \Drupal\loco_translate\Hook\CronHook::push() instead.
+ *
+ * @see https://www.drupal.org/node/3619765
+ */
+function loco_translate_cron_push($langcode, array $settings) {
+  @trigger_error('loco_translate_cron_push() is deprecated in loco_translate:3.0.11 and is removed from loco_translate:4.0.0. Use \Drupal\loco_translate\Hook\CronHook::push() instead. See https://www.drupal.org/node/3619765', E_USER_DEPRECATED);
+  \Drupal::service(CronHook::class)->push($langcode, $settings);
 }
