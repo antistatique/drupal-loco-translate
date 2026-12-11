@@ -6,6 +6,7 @@ use Drupal\file\Entity\File;
 use Drupal\loco_translate\Command\PullCommand;
 use Drupal\loco_translate\Loco\Pull as LocoPull;
 use Drupal\loco_translate\TranslationsImport;
+use Drupal\Tests\loco_translate\Traits\TranslationsPathTrait;
 use GuzzleHttp\Psr7\Response;
 use Loco\Http\Result\RawResult;
 use org\bovigo\vfs\vfsStream;
@@ -28,6 +29,7 @@ use Symfony\Component\Console\Tester\CommandTester;
 final class PullCommandTest extends TranslationsTestsBase {
 
   use ProphecyTrait;
+  use TranslationsPathTrait;
 
   /**
    * The Loco translations pull manager.
@@ -71,9 +73,7 @@ final class PullCommandTest extends TranslationsTestsBase {
     // Let the translations:// stream wrapper point to a virtual file system to
     // make it independent from the test environment.
     $translations_stream = vfsStream::setup('translations');
-    \Drupal::configFactory()->getEditable('locale.settings')
-      ->set('translation.path', $translations_stream->url())
-      ->save();
+    $this->setTranslationsPath($translations_stream->url());
 
     // Mock the loco pull manager to prevent any API call.
     $this->locoPull = $this->prophesize(LocoPull::class);
@@ -138,7 +138,7 @@ final class PullCommandTest extends TranslationsTestsBase {
       'language' => 'en',
       'lid' => $source->lid,
     ]);
-    $this->assertEquals($string->customized, LOCALE_NOT_CUSTOMIZED);
+    $this->assertEquals($string->customized, static::NOT_CUSTOMIZED);
     $this->assertEquals($string->translation, 'Jul');
   }
 

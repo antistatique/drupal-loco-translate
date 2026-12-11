@@ -1,0 +1,11 @@
+# Deprecation messages ignored by the drupal.org GitLab CI on Drupal 11.5+.
+# See https://project.pages.drupalcode.org/gitlab_templates/jobs/phpunit/#deprecations
+# The core .deprecation-ignore.txt is appended to this file by the CI.
+
+# Third-party deprecations from the loco/loco SDK and the Guzzle 7 stack it
+# requires (guzzlehttp/guzzle-services 1, guzzlehttp/command 1), reported by
+# the Symfony DebugClassLoader since Drupal 11.5. Not ours to fix.
+# @todo Remove once loco/loco supports Guzzle 8.
+%Method "GuzzleHttp\\Command\\Guzzle\\SchemaFormatter::format\(\)" might add "mixed" as a native return type declaration in the future\. Do the same in child class "Loco\\Http\\NullableSchemaFormatter" now%
+%Method "[^"]+" might add "[^"]+" as a native return type declaration in the future\. Do the same in implementation "GuzzleHttp\\Command\\Result" now%
+%Since guzzlehttp/guzzle 7\.1: GuzzleHttp\\default_user_agent\(\) is deprecated and will be removed in 8\.0\.%

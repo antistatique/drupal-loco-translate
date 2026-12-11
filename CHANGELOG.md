@@ -6,6 +6,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- ci(gitlab): ignore the loco/loco SDK Guzzle 7 deprecations on Drupal 11.5
+- ci: test Drupal 11.5 as a stable version
+- build(docker): use Drupal 11.5 as default base image
+- ci: run Upgrade Status on Drupal 11.5
+- ci(gitlab): always run the next minor Drupal version
+- docs(gitlab-ci): refresh outdated Drupal versions in comments
+- build: install the loco/loco SDK with -W to allow downgrading to Guzzle 7
+
+### Fixed
+- fix: stop using the locale APIs deprecated in Drupal 11.4 and 11.5
+- fix: add the array return type to the Twig extension functions
+
 ## [3.0.11] - 2026-12-10
 ### Changed
 - ci(phpstan): raise PHPStan from level 1 to level 5

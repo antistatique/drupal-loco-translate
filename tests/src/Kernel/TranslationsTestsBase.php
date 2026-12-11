@@ -11,6 +11,22 @@ use Drupal\language\Entity\ConfigurableLanguage;
 abstract class TranslationsTestsBase extends KernelTestBase {
 
   /**
+   * Flag for not customized translations.
+   *
+   * Mirrors \Drupal\locale\LocaleDefaultOptions::NOT_CUSTOMIZED (Drupal 11.5+)
+   * and the deprecated static::NOT_CUSTOMIZED constant.
+   */
+  protected const NOT_CUSTOMIZED = 0;
+
+  /**
+   * Flag for customized translations.
+   *
+   * Mirrors \Drupal\locale\LocaleDefaultOptions::CUSTOMIZED (Drupal 11.5+)
+   * and the deprecated static::CUSTOMIZED constant.
+   */
+  protected const CUSTOMIZED = 1;
+
+  /**
    * Collection of tests translations strings.
    *
    * @var \Drupal\locale\TranslationString[]
@@ -61,7 +77,7 @@ abstract class TranslationsTestsBase extends KernelTestBase {
       'lid'         => $source1->lid,
       'language'    => $langcode,
       'translation' => $this->randomMachineName(20),
-      'customized'  => LOCALE_NOT_CUSTOMIZED,
+      'customized'  => static::NOT_CUSTOMIZED,
     ])->save();
 
     $source2 = $this->localStorage->createString([
@@ -72,7 +88,7 @@ abstract class TranslationsTestsBase extends KernelTestBase {
       'lid'         => $source2->lid,
       'language'    => $langcode,
       'translation' => $this->randomMachineName(20),
-      'customized'  => LOCALE_CUSTOMIZED,
+      'customized'  => static::CUSTOMIZED,
     ])->save();
 
     $source3 = $this->localStorage->createString([
@@ -84,7 +100,7 @@ abstract class TranslationsTestsBase extends KernelTestBase {
       'lid'         => $source3->lid,
       'language'    => $langcode,
       'translation' => $this->randomMachineName(20),
-      'customized'  => LOCALE_NOT_CUSTOMIZED,
+      'customized'  => static::NOT_CUSTOMIZED,
     ])->save();
 
     $source4 = $this->localStorage->createString([
@@ -96,7 +112,7 @@ abstract class TranslationsTestsBase extends KernelTestBase {
       'lid'         => $source4->lid,
       'language'    => $langcode,
       'translation' => $this->randomMachineName(20),
-      'customized'  => LOCALE_CUSTOMIZED,
+      'customized'  => static::CUSTOMIZED,
     ])->save();
 
     $source5 = $this->localStorage->createString([
@@ -107,7 +123,7 @@ abstract class TranslationsTestsBase extends KernelTestBase {
       'lid'         => $source5->lid,
       'language'    => $langcode,
       'translation' => $this->randomMachineName(20),
-      'customized'  => LOCALE_NOT_CUSTOMIZED,
+      'customized'  => static::NOT_CUSTOMIZED,
     ])->save();
 
     $source6 = $this->localStorage->createString([
@@ -118,7 +134,7 @@ abstract class TranslationsTestsBase extends KernelTestBase {
       'lid'         => $source6->lid,
       'language'    => $langcode,
       'translation' => $this->randomMachineName(20),
-      'customized'  => LOCALE_CUSTOMIZED,
+      'customized'  => static::CUSTOMIZED,
     ])->save();
 
     $source7 = $this->localStorage->createString([
@@ -129,7 +145,7 @@ abstract class TranslationsTestsBase extends KernelTestBase {
       'lid'         => $source7->lid,
       'language'    => $langcode,
       'translation' => $this->randomMachineName(20),
-      'customized'  => LOCALE_CUSTOMIZED,
+      'customized'  => static::CUSTOMIZED,
     ])->save();
 
     $source8 = $this->localStorage->createString([
@@ -140,7 +156,7 @@ abstract class TranslationsTestsBase extends KernelTestBase {
       'lid'         => $source8->lid,
       'language'    => $langcode,
       'translation' => $this->randomMachineName(20),
-      'customized'  => LOCALE_NOT_CUSTOMIZED,
+      'customized'  => static::NOT_CUSTOMIZED,
     ])->save();
   }
 

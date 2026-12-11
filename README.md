@@ -67,8 +67,13 @@ Visit us at [www.antistatique.net](https://www.antistatique.net) or
 We highly recommend you to install the module using `composer`.
 
   ```bash
-  composer require drupal/loco_translate
+  composer require -W drupal/loco_translate
   ```
+
+The `-W` (`--with-all-dependencies`) flag is needed when your project already
+uses Guzzle 8 (default since Drupal 11.5): the `loco/loco` SDK only supports
+Guzzle 7, so Composer has to downgrade Guzzle to 7.x, which Drupal core
+supports.
 
 Configure your API Keys - as required by Loco - by adding the following code in your `settings.php`
 

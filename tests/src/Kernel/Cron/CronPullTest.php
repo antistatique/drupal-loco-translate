@@ -6,6 +6,7 @@ use Drupal\KernelTests\KernelTestBase;
 use Drupal\loco_translate\Hook\CronHook;
 use Drupal\loco_translate\Loco\Pull as LocoPull;
 use Drupal\loco_translate\TranslationsImport;
+use Drupal\Tests\loco_translate\Traits\TranslationsPathTrait;
 use GuzzleHttp\Psr7\Response;
 use Loco\Http\Result\RawResult;
 use org\bovigo\vfs\vfsStream;
@@ -33,6 +34,7 @@ use Prophecy\PhpUnit\ProphecyTrait;
 class CronPullTest extends KernelTestBase {
 
   use ProphecyTrait;
+  use TranslationsPathTrait;
 
   /**
    * An editable config object for access to 'loco_translate.settings'.
@@ -79,9 +81,7 @@ class CronPullTest extends KernelTestBase {
     // Let the translations:// stream wrapper point to a virtual file system to
     // make it independent from the test environment.
     $translations_stream = vfsStream::setup('translations');
-    \Drupal::configFactory()->getEditable('locale.settings')
-      ->set('translation.path', $translations_stream->url())
-      ->save();
+    $this->setTranslationsPath($translations_stream->url());
 
     // Get the editable configurations.
     $this->cronConfig = \Drupal::configFactory()->getEditable('loco_translate.settings');
@@ -215,9 +215,7 @@ class CronPullTest extends KernelTestBase {
    * Removing the locale.settings.translation.path should throw in Watchdog.
    */
   public function testCronPullWithoutTranslationDirDestinationFailSilently() {
-    \Drupal::configFactory()->getEditable('locale.settings')
-      ->set('translation.path', '')
-      ->save();
+    $this->setTranslationsPath('');
 
     $data = file_get_contents(\Drupal::service('extension.list.module')->getPath('loco_translate_test') . '/responses/export-200.po');
     $response = new Response(200, [], $data);
@@ -253,9 +251,7 @@ class CronPullTest extends KernelTestBase {
   public function testLegacyCronPullWithoutTranslationDirDestination() {
     $this->expectDeprecation('loco_translate_cron_pull() is deprecated in loco_translate:3.0.11 and is removed from loco_translate:4.0.0. Use \Drupal\loco_translate\Hook\CronHook::pull() instead. See https://www.drupal.org/node/3619765');
 
-    \Drupal::configFactory()->getEditable('locale.settings')
-      ->set('translation.path', '')
-      ->save();
+    $this->setTranslationsPath('');
 
     $data = file_get_contents(\Drupal::service('extension.list.module')->getPath('loco_translate_test') . '/responses/export-200.po');
     $response = new Response(200, [], $data);
@@ -285,9 +281,7 @@ class CronPullTest extends KernelTestBase {
    * The OOP CronHook::pull() should throw when the destination is missing.
    */
   public function testCronHookPullWithoutTranslationDirDestination() {
-    \Drupal::configFactory()->getEditable('locale.settings')
-      ->set('translation.path', '')
-      ->save();
+    $this->setTranslationsPath('');
 
     $data = file_get_contents(\Drupal::service('extension.list.module')->getPath('loco_translate_test') . '/responses/export-200.po');
     $response = RawResult::fromResponse(new Response(200, [], $data));
