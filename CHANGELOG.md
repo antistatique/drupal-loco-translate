@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - build: install the loco/loco SDK with -W to allow downgrading to Guzzle 7
 
 ### Fixed
+- fix: stop using the locale APIs deprecated in Drupal 11.4 and 11.5
 - fix: add the array return type to the Twig extension functions
 
 ## [3.0.11] - 2026-12-10

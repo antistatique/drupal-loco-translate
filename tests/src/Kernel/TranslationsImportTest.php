@@ -114,7 +114,7 @@ class TranslationsImportTest extends TranslationsTestsBase {
       'language' => 'fr',
       'lid' => $source->lid,
     ]);
-    $this->assertEquals($string->customized, LOCALE_NOT_CUSTOMIZED);
+    $this->assertEquals($string->customized, static::NOT_CUSTOMIZED);
     $this->assertEquals($string->translation, 'l’année dernière');
 
     // Assert unexisting source (new string) w/ context is imported as
@@ -127,7 +127,7 @@ class TranslationsImportTest extends TranslationsTestsBase {
       'language' => 'fr',
       'lid' => $source->lid,
     ]);
-    $this->assertEquals($string->customized, LOCALE_NOT_CUSTOMIZED);
+    $this->assertEquals($string->customized, static::NOT_CUSTOMIZED);
     $this->assertEquals($string->translation, 'Juil.', 'Successfully loaded translation by source and context.');
 
     // Existing "non-customized" trans w/o context has not been overrided.
@@ -136,7 +136,7 @@ class TranslationsImportTest extends TranslationsTestsBase {
       'language' => 'fr',
       'lid' => $source->lid,
     ]);
-    $this->assertEquals($string->customized, LOCALE_NOT_CUSTOMIZED);
+    $this->assertEquals($string->customized, static::NOT_CUSTOMIZED);
     $this->assertNotEquals($string->translation, 'Juil.');
 
     // Existing "customized" trans w/o context has not been overrided.
@@ -145,7 +145,7 @@ class TranslationsImportTest extends TranslationsTestsBase {
       'language' => 'fr',
       'lid' => $source->lid,
     ]);
-    $this->assertEquals($string->customized, LOCALE_CUSTOMIZED);
+    $this->assertEquals($string->customized, static::CUSTOMIZED);
     $this->assertNotEquals($string->translation, 'Janv.');
 
     // Assert new strings with vars are imported as "non-customized".
@@ -154,7 +154,7 @@ class TranslationsImportTest extends TranslationsTestsBase {
       'language' => 'fr',
       'lid' => $source->lid,
     ]);
-    $this->assertEquals($string->customized, LOCALE_NOT_CUSTOMIZED);
+    $this->assertEquals($string->customized, static::NOT_CUSTOMIZED);
     $this->assertEquals($string->translation, "J'adore les voitures @color", 'Successfully loaded translation with var(s).');
 
     // Assert new plural forms are imported as "non-customized".
@@ -163,7 +163,7 @@ class TranslationsImportTest extends TranslationsTestsBase {
       'language' => 'fr',
       'lid' => $source->lid,
     ]);
-    $this->assertEquals($string->customized, LOCALE_NOT_CUSTOMIZED);
+    $this->assertEquals($string->customized, static::NOT_CUSTOMIZED);
     $this->assertNotNull($string, 'Successfully loaded plural translation.');
 
     // Existing "non-customized" translations w/ context has been overrided.
@@ -175,7 +175,7 @@ class TranslationsImportTest extends TranslationsTestsBase {
       'language' => 'fr',
       'lid' => $source->lid,
     ]);
-    $this->assertEquals($string->customized, LOCALE_NOT_CUSTOMIZED);
+    $this->assertEquals($string->customized, static::NOT_CUSTOMIZED);
     $this->assertEquals($string->translation, 'Mars');
 
     // Existing "customized" translations w/ context has been overrided and
@@ -188,7 +188,7 @@ class TranslationsImportTest extends TranslationsTestsBase {
       'language' => 'fr',
       'lid' => $source->lid,
     ]);
-    $this->assertEquals($string->customized, LOCALE_NOT_CUSTOMIZED);
+    $this->assertEquals($string->customized, static::NOT_CUSTOMIZED);
     $this->assertEquals($string->translation, 'April');
   }
 

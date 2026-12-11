@@ -51,18 +51,14 @@ class TranslationsImport {
       throw LocoTranslateException::invalidLangcode($locale);
     }
 
-    // Load Drupal 8 Core locale global functions.
-    $this->moduleHandler->loadInclude('locale', 'translation.inc');
-    $this->moduleHandler->loadInclude('locale', 'bulk.inc');
-
+    // Strings are imported as not customized, the Gettext default. The
+    // deprecated locale include files and the 'use_remote' & 'finish_feedback'
+    // options are not used by Gettext::fileToDatabase().
     $options = [
-      'customized' => LOCALE_NOT_CUSTOMIZED,
       'overwrite_options' => [
         'not_customized' => TRUE,
         'customized' => TRUE,
       ],
-      'finish_feedback' => TRUE,
-      'use_remote' => locale_translation_use_remote_source(),
     ];
 
     // Create a valid file class for Gettext::fileToDatabase.
