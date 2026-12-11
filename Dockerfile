@@ -8,7 +8,9 @@ ENV SYMFONY_DEPRECATIONS_HELPER=weak
 ENV COMPOSER_MEMORY_LIMIT=-1
 
 # Install loco/loco as required by the module
-RUN composer require loco/loco:^2.0.14
+# The loco/loco SDK only supports Guzzle 7: allow downgrading Guzzle 8
+# (default since Drupal 11.5) to 7.x, which Drupal core supports.
+RUN composer require -W loco/loco:^2.0.14
 
 # Register the Drupal and DrupalPractice Standard with PHPCS.
 RUN ./vendor/bin/phpcs --config-set installed_paths \
