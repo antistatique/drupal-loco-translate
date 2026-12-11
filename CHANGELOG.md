@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- ci: test Drupal 11.5 as a stable version
+- build(docker): use Drupal 11.5 as default base image
+- ci: run Upgrade Status on Drupal 11.5
+- ci(gitlab): always run the next minor Drupal version
+- docs(gitlab-ci): refresh outdated Drupal versions in comments
+
 ## [3.0.11] - 2026-12-10
 ### Changed
 - ci(phpstan): raise PHPStan from level 1 to level 5
