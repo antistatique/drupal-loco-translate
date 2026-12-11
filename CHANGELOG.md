@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(gitlab-ci): refresh outdated Drupal versions in comments
 - build: install the loco/loco SDK with -W to allow downgrading to Guzzle 7
 
+### Fixed
+- fix: add the array return type to the Twig extension functions
+
 ## [3.0.11] - 2026-12-10
 ### Changed
 - ci(phpstan): raise PHPStan from level 1 to level 5

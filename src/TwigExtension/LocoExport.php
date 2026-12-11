@@ -18,7 +18,7 @@ final class LocoExport extends AbstractExtension {
   /**
    * {@inheritdoc}
    */
-  public function getFunctions() {
+  public function getFunctions(): array {
     return [
       new TwigFunction('loco_translate_export', $this->exportLink(...)),
     ];
