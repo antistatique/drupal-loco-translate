@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- ci(gitlab): ignore the loco/loco SDK Guzzle 7 deprecations on Drupal 11.5
 - ci: test Drupal 11.5 as a stable version
 - build(docker): use Drupal 11.5 as default base image
 - ci: run Upgrade Status on Drupal 11.5
