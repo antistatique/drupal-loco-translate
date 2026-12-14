@@ -18,8 +18,8 @@ use Prophecy\PhpUnit\ProphecyTrait;
  * @group loco_translate
  */
 #[Group('loco_translate')]
-#[CoversClass(\Drupal\loco_translate\Loco\Push::class)]
-#[CoversMethod(\Drupal\loco_translate\Loco\Push::class, 'fromFileToLoco')]
+#[CoversClass(LocoPush::class)]
+#[CoversMethod(LocoPush::class, 'fromFileToLoco')]
 class LocoPushTest extends UnitTestCase {
 
   use ProphecyTrait;

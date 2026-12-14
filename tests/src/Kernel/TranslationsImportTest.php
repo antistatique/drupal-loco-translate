@@ -2,6 +2,7 @@
 
 namespace Drupal\Tests\loco_translate\Kernel;
 
+use Drupal\loco_translate\TranslationsImport;
 use Drupal\loco_translate\Exception\LocoTranslateException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversMethod;
@@ -14,8 +15,8 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  * @group loco_translate
  */
 #[Group('loco_translate')]
-#[CoversClass(\Drupal\loco_translate\TranslationsImport::class)]
-#[CoversMethod(\Drupal\loco_translate\TranslationsImport::class, 'fromFile')]
+#[CoversClass(TranslationsImport::class)]
+#[CoversMethod(TranslationsImport::class, 'fromFile')]
 #[RunTestsInSeparateProcesses]
 class TranslationsImportTest extends TranslationsTestsBase {
 

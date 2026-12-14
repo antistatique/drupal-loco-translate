@@ -2,6 +2,7 @@
 
 namespace Drupal\Tests\loco_translate\Unit;
 
+use Drupal\loco_translate\Utility;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -13,12 +14,12 @@ use PHPUnit\Framework\Attributes\Group;
  * @group loco_translate
  */
 #[Group('loco_translate')]
-#[CoversClass(\Drupal\loco_translate\Utility::class)]
-#[CoversMethod(\Drupal\loco_translate\Utility::class, 'isLangcodeEnabled')]
-#[CoversMethod(\Drupal\loco_translate\Utility::class, 'setLastPush')]
-#[CoversMethod(\Drupal\loco_translate\Utility::class, 'setLastPull')]
-#[CoversMethod(\Drupal\loco_translate\Utility::class, 'getLastPush')]
-#[CoversMethod(\Drupal\loco_translate\Utility::class, 'getLastPull')]
+#[CoversClass(Utility::class)]
+#[CoversMethod(Utility::class, 'isLangcodeEnabled')]
+#[CoversMethod(Utility::class, 'setLastPush')]
+#[CoversMethod(Utility::class, 'setLastPull')]
+#[CoversMethod(Utility::class, 'getLastPush')]
+#[CoversMethod(Utility::class, 'getLastPull')]
 class UtilityTest extends UtilityTestBase {
 
   /**
