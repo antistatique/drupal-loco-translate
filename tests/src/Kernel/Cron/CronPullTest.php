@@ -2,6 +2,7 @@
 
 namespace Drupal\Tests\loco_translate\Kernel\Cron;
 
+use Drupal\Component\Utility\DeprecationHelper;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\loco_translate\Hook\CronHook;
 use Drupal\loco_translate\Loco\Pull as LocoPull;
@@ -249,7 +250,15 @@ class CronPullTest extends KernelTestBase {
    */
   #[IgnoreDeprecations]
   public function testLegacyCronPullWithoutTranslationDirDestination() {
-    $this->expectDeprecation('loco_translate_cron_pull() is deprecated in loco_translate:3.0.11 and is removed from loco_translate:4.0.0. Use \Drupal\loco_translate\Hook\CronHook::pull() instead. See https://www.drupal.org/node/3619765');
+    $message = 'loco_translate_cron_pull() is deprecated in loco_translate:3.0.11 and is removed from loco_translate:4.0.0. Use \Drupal\loco_translate\Hook\CronHook::pull() instead. See https://www.drupal.org/node/3619765';
+    // ExpectDeprecationTrait::expectDeprecation() is deprecated since Drupal
+    // 11.4 and removed from Drupal 12.
+    DeprecationHelper::backwardsCompatibleCall(
+      \Drupal::VERSION,
+      '11.4.0',
+      fn() => $this->expectUserDeprecationMessage($message),
+      fn() => $this->expectDeprecation($message),
+    );
 
     $this->setTranslationsPath('');
 
