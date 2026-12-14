@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - build: install the loco/loco SDK with -W to allow downgrading to Guzzle 7
 - refactor: use DeprecationHelper for the requirement severity fallback
 - style(test): import the classes covered by the CoversClass and CoversMethod attributes
+- ci: use the upgrade-status:analyze command name
 
 ### Fixed
 - fix: stop using the locale APIs deprecated in Drupal 11.4 and 11.5
