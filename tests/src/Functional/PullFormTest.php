@@ -2,6 +2,7 @@
 
 namespace Drupal\Tests\loco_translate\Functional;
 
+use Drupal\loco_translate\Form\PullForm;
 use Drupal\Tests\BrowserTestBase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -15,7 +16,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
  */
 #[Group('loco_translate')]
 #[Group('loco_translate_functional')]
-#[CoversClass(\Drupal\loco_translate\Form\PullForm::class)]
+#[CoversClass(PullForm::class)]
 #[RunTestsInSeparateProcesses]
 class PullFormTest extends BrowserTestBase {
 
