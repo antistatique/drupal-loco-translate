@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - ci(gitlab): always run the next minor Drupal version
 - docs(gitlab-ci): refresh outdated Drupal versions in comments
 - build: install the loco/loco SDK with -W to allow downgrading to Guzzle 7
+- refactor: use DeprecationHelper for the requirement severity fallback
 - style(test): import the classes covered by the CoversClass and CoversMethod attributes
 
 ### Fixed
