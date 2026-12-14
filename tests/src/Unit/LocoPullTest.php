@@ -21,8 +21,8 @@ use Prophecy\PhpUnit\ProphecyTrait;
  * @group loco_translate
  */
 #[Group('loco_translate')]
-#[CoversClass(\Drupal\loco_translate\Loco\Pull::class)]
-#[CoversMethod(\Drupal\loco_translate\Loco\Pull::class, 'fromLocoToDrupal')]
+#[CoversClass(locoPull::class)]
+#[CoversMethod(locoPull::class, 'fromLocoToDrupal')]
 class LocoPullTest extends UnitTestCase {
 
   use ProphecyTrait;

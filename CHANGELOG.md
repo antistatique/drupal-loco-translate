@@ -15,10 +15,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - docs(gitlab-ci): refresh outdated Drupal versions in comments
 - build: install the loco/loco SDK with -W to allow downgrading to Guzzle 7
 - refactor: use DeprecationHelper for the requirement severity fallback
+- style(test): import the classes covered by the CoversClass and CoversMethod attributes
 
 ### Fixed
 - fix: stop using the locale APIs deprecated in Drupal 11.4 and 11.5
 - fix: add the array return type to the Twig extension functions
+- test: use expectUserDeprecationMessage() on Drupal 11.4+
 
 ## [3.0.11] - 2026-12-10
 ### Changed
